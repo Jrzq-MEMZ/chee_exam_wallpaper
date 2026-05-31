@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高考倒计时壁纸</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background slideshow -->
+  <div id="bg-container">
+    <div id="bg-a" class="bg-layer"></div>
+    <div id="bg-b" class="bg-layer"></div>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Clock -->
+  <div id="clock" class="draggable" data-id="clock">
+    <div id="clock-date"></div>
+    <div id="clock-time"></div>
+  </div>
+
+  <!-- Big countdown -->
+  <div id="big-countdown" class="draggable" data-id="big-countdown">
+    <div id="big-countdown-label"></div>
+    <div id="big-countdown-value"></div>
+  </div>
+
+  <!-- Small countdowns -->
+  <div id="small-countdowns" class="draggable" data-id="small-countdowns">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- Study card (poetry + math) -->
+  <div id="poetry-card" class="draggable" data-id="poetry-card">
+    <div class="glass-panel">
+      <div id="poetry-content"></div>
+      <div id="math-divider"></div>
+      <div id="math-content"></div>
+    </div>
+    <div id="poetry-timer"></div>
+  </div>
+
+  <!-- Font preloads -->
+  <div style="position:absolute;left:-9999px;">
+    <span style="font-family:'DSEG7 Modern'">0123456789</span>
+    <span style="font-family:'DSEG7 Classic'">0123456789</span>
+    <span style="font-family:'LXGW WenKai'">测试</span>
+    <span style="font-family:'LXGW WenKai Mono'">测试</span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

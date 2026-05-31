@@ -1,0 +1,295 @@
+/* ===== Font Faces ===== */
+@font-face {
+  font-family: 'DSEG7 Modern';
+  src: url('fonts/DSEG7Modern-Bold.woff') format('woff'),
+       url('fonts/DSEG7Modern-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'DSEG7 Modern';
+  src: url('fonts/DSEG7Modern-Regular.woff') format('woff'),
+       url('fonts/DSEG7Modern-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'DSEG7 Modern';
+  src: url('fonts/DSEG7Modern-Light.woff') format('woff'),
+       url('fonts/DSEG7Modern-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('fonts/DSEG7Classic-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('fonts/DSEG7Classic-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'LXGW WenKai';
+  src: url('fonts/LXGWWenKai-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'LXGW WenKai Mono';
+  src: url('fonts/LXGWWenKaiMono-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('fonts/NotoSansSC-Regular.ttf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('fonts/NotoSansSC-Bold.ttf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* ===== Reset & Base ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: sans-serif;
+  user-select: none;
+  cursor: default;
+}
+
+/* ===== Background ===== */
+#bg-container {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+}
+.bg-layer {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 1.5s ease-in-out;
+  opacity: 0;
+}
+.bg-layer.active { opacity: 1; }
+
+/* ===== Overlay ===== */
+#overlay {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  opacity: 0.3;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== Draggable ===== */
+.draggable {
+  position: absolute;
+  z-index: 10;
+  cursor: grab;
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.draggable:hover {
+  background: rgba(255,255,255,0.05);
+}
+.draggable.dragging {
+  cursor: grabbing;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ===== Clock ===== */
+#clock {
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+#clock-date {
+  font-size: 0.3em;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.2em;
+  opacity: 0.85;
+}
+#clock-time {
+  font-size: 1em;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+/* ===== Big Countdown ===== */
+#big-countdown {
+  top: 28%; left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+#big-countdown-label {
+  font-size: 0.4em;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.15em;
+  opacity: 0.8;
+}
+#big-countdown-value {
+  font-size: 1em;
+  letter-spacing: 0.05em;
+}
+
+/* ===== Small Countdowns ===== */
+#small-countdowns {
+  top: 68%; left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 16px;
+}
+.small-countdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.3);
+}
+.small-countdown-item.current {
+  background: rgba(0,0,0,0.5);
+  border-left: 3px solid;
+}
+.sc-label {
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+.sc-status {
+  font-weight: bold;
+  font-size: 1em;
+}
+/* ===== Study Card (Poetry + Math) ===== */
+#poetry-card {
+  top: 5%;
+  right: 3%;
+  left: auto;
+  transform: none;
+  padding: 0;
+  cursor: grab;
+  max-width: 380px;
+  min-width: 280px;
+}
+#poetry-card:hover {
+  background: transparent;
+}
+#poetry-card.dragging {
+  background: rgba(255,255,255,0.04);
+}
+#poetry-card .glass-panel {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px 24px;
+  max-height: 80vh;
+  overflow-y: auto;
+  cursor: grab;
+}
+#poetry-card .glass-panel::-webkit-scrollbar {
+  width: 4px;
+}
+#poetry-card .glass-panel::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+}
+.poetry-item {
+  margin-bottom: 20px;
+}
+.poetry-item:last-child {
+  margin-bottom: 0;
+}
+.poetry-item + .poetry-item {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.poetry-title {
+  font-size: 1.15em;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+  opacity: 0.95;
+}
+.poetry-author {
+  font-size: 0.85em;
+  opacity: 0.55;
+  margin-bottom: 10px;
+}
+.poetry-text {
+  font-size: 1em;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  opacity: 0.88;
+  white-space: pre-wrap;
+}
+#math-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+  margin: 20px 0 16px 0;
+}
+#math-divider.hidden {
+  display: none;
+}
+.math-section-title {
+  font-size: 0.9em;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+.math-item {
+  margin-bottom: 14px;
+}
+.math-item:last-child {
+  margin-bottom: 0;
+}
+.math-item + .math-item {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.math-item-title {
+  font-size: 0.95em;
+  font-weight: bold;
+  opacity: 0.9;
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+}
+.math-item-content {
+  font-size: 0.92em;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  opacity: 0.82;
+  white-space: pre-wrap;
+  font-family: 'LXGW WenKai Mono', 'LXGW WenKai', serif;
+}
+#poetry-timer {
+  text-align: center;
+  font-size: 0.75em;
+  opacity: 0.4;
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+  padding: 0 24px;
+  font-variant-numeric: tabular-nums;
+}

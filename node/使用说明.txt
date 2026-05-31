@@ -1,0 +1,5 @@
+请从 https://nodejs.org/zh-cn/download 下载 Windows 二进制文件 (.zip)
+
+将压缩包内的所有文件解压到此目录（包含 node.exe、icudt*.dat 等）
+
+确保此目录下存在 node.exe

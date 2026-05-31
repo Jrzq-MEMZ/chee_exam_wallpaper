@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>高考倒计时壁纸 · 设置</title>
+<style>
+:root{--bg:#F5F5F7;--card:rgba(255,255,255,0.72);--cs:#FFF;--t1:#1D1D1F;--t2:#86868B;--t3:#AEAEB2;--acc:#007AFF;--acc-h:#0056CC;--acc-s:rgba(0,122,255,0.08);--brd:rgba(0,0,0,0.06);--brd-h:rgba(0,0,0,0.12);--sh:0 2px 20px rgba(0,0,0,0.04),0 0 1px rgba(0,0,0,0.06);--shl:0 8px 40px rgba(0,0,0,0.06),0 0 1px rgba(0,0,0,0.08);--r:12px;--rs:8px;--rx:6px;--dng:#FF453A;--dngs:rgba(255,69,58,0.08);--suc:#30D158;--e:cubic-bezier(.25,.1,.25,1);--tf:.15s var(--e);--ts:.25s var(--e);--tl:.4s var(--e)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--t1);line-height:1.5;min-height:100vh;overflow-x:hidden}
+.app{display:flex;min-height:100vh}
+.sidebar{width:220px;padding:32px 16px 32px 24px;position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;gap:4px;z-index:100;background:rgba(245,245,247,.8);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-right:1px solid var(--brd)}
+.sb-brand{padding:16px 16px 24px;margin-bottom:16px}.sb-brand h1{font-size:15px;font-weight:600;letter-spacing:-.02em}.sb-brand p{font-size:11px;color:var(--t3);margin-top:2px}
+.ni{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:var(--rs);font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;transition:all var(--tf);user-select:none;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+.ni:hover{background:var(--acc-s);color:var(--t1)}.ni.active{background:var(--acc-s);color:var(--acc)}.ni .ico{font-size:16px;width:22px;text-align:center;flex-shrink:0}
+.main{margin-left:220px;flex:1;padding:32px 40px;max-width:800px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--brd)}.mh h2{font-size:28px;font-weight:700;letter-spacing:-.03em}.ha{display:flex;gap:12px}
+.sec{display:none;animation:fi .35s var(--e)}.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.cd{background:var(--card);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--brd);border-radius:var(--r);padding:32px;margin-bottom:24px;box-shadow:var(--sh);transition:box-shadow var(--ts)}.cd:hover{box-shadow:var(--shl)}
+.ct{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:24px;display:flex;align-items:center;gap:8px}
+.bg{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--acc-s);color:var(--acc);letter-spacing:.02em}
+.f{margin-bottom:20px}.f:last-child{margin-bottom:0}
+.fl{display:block;font-size:12px;font-weight:500;color:var(--t2);margin-bottom:8px;letter-spacing:.01em}
+.inp,.sel{width:100%;height:40px;padding:0 16px;border:1px solid var(--brd);border-radius:var(--rx);background:var(--cs);font-size:14px;font-family:inherit;color:var(--t1);transition:all var(--tf);outline:none}.inp:focus,.sel:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-s)}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2386868B'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
+.tw{display:flex;align-items:center;justify-content:space-between;gap:16px}.tl{font-size:14px;font-weight:500}
+.tg{position:relative;width:44px;height:26px;background:#E5E5EA;border-radius:13px;cursor:pointer;transition:background var(--tf);flex-shrink:0;border:none;outline:none}.tg::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform var(--ts)}.tg.on{background:var(--acc)}.tg.on::after{transform:translateX(18px)}.tg:focus-visible{box-shadow:0 0 0 3px var(--acc-s)}
+.sw{display:flex;align-items:center;gap:16px}
+.sl{-webkit-appearance:none;appearance:none;flex:1;height:4px;background:#E5E5EA;border-radius:2px;outline:none;cursor:pointer}.sl::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.15),0 0 0 .5px rgba(0,0,0,.04);cursor:pointer;transition:box-shadow var(--tf),transform var(--tf)}.sl::-webkit-slider-thumb:hover{box-shadow:0 2px 8px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.06);transform:scale(1.08)}.sl:active::-webkit-slider-thumb{transform:scale(1.15)}
+.sv{font-size:13px;font-weight:600;min-width:56px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cf{display:flex;align-items:center;gap:12px}
+.cs2{width:40px;height:40px;border-radius:var(--rs);border:2px solid var(--brd);cursor:pointer;position:relative;overflow:hidden;flex-shrink:0;transition:border-color var(--tf)}.cs2:hover{border-color:var(--brd-h)}.cs2 input[type="color"]{position:absolute;top:-8px;left:-8px;width:56px;height:56px;border:none;cursor:pointer;opacity:0}
+.ch{width:100px;height:40px;padding:0 12px;border:1px solid var(--brd);border-radius:var(--rx);background:var(--cs);font-size:13px;font-family:'SF Mono','Fira Code','Consolas',monospace;color:var(--t1);letter-spacing:.02em;outline:none;transition:all var(--tf)}.ch:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-s)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;height:40px;border:none;border-radius:var(--rs);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tf);outline:none;user-select:none;letter-spacing:-.01em}
+.bp{background:var(--acc);color:#fff;box-shadow:0 1px 3px rgba(0,122,255,.3)}.bp:hover{background:var(--acc-h);transform:translateY(-.5px);box-shadow:0 3px 8px rgba(0,122,255,.3)}.bp:active{transform:translateY(0)}
+.bg2{background:transparent;color:var(--t2)}.bg2:hover{background:var(--acc-s);color:var(--acc)}
+.bd{background:var(--dngs);color:var(--dng);font-size:12px;height:32px;padding:0 16px}.bd:hover{background:var(--dng);color:#fff}
+.el{display:flex;flex-direction:column;gap:12px}
+.ec{background:var(--cs);border:1px solid var(--brd);border-radius:var(--rs);padding:16px;transition:all var(--tf);animation:si .3s var(--e)}.ec:hover{border-color:var(--brd-h);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+@keyframes si{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.eh{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;user-select:none}
+.et{font-size:14px;font-weight:600}
+.etb{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}.etb.t1{background:rgba(0,122,255,.08);color:#007AFF}.etb.t2{background:rgba(255,159,10,.08);color:#FF9F0A}
+.ecv{font-size:12px;color:var(--t3);transition:transform var(--ts)}.ec.expanded .ecv{transform:rotate(180deg)}
+.eb{max-height:0;overflow:hidden;transition:max-height var(--tl),padding var(--tl)}.ec.expanded .eb{max-height:400px;padding-top:16px}
+.ef{display:grid;grid-template-columns:1fr 1fr;gap:12px}.eff{grid-column:1/-1}
+.aeb{width:100%;height:44px;border:2px dashed var(--brd);border-radius:var(--rs);background:transparent;font-size:14px;font-weight:500;color:var(--t3);cursor:pointer;transition:all var(--tf);font-family:inherit}.aeb:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-s)}
+.tc{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--cs);border:1px solid var(--brd);border-radius:var(--r);padding:12px 24px;font-size:14px;font-weight:500;box-shadow:var(--shl);animation:ti2 .35s var(--e),to2 .35s var(--e) 2.2s forwards;white-space:nowrap}
+.toast.ok{border-left:3px solid var(--suc)}.toast.err{border-left:3px solid var(--dng)}
+@keyframes ti2{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes to2{from{opacity:1}to{opacity:0;transform:translateY(-8px)}}
+.sts{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t3)}.std{width:6px;height:6px;border-radius:50%;background:var(--suc);animation:pu 2s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.tg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tg-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 12px 18px;border:2px solid var(--brd);border-radius:var(--r);cursor:pointer;transition:all var(--ts);background:var(--cs)}
+.tg-card:hover{border-color:var(--brd-h);box-shadow:var(--shl);transform:translateY(-1px)}
+.tg-card.active{box-shadow:var(--shl)}
+.tg-dots{display:flex;gap:10px;align-items:center}
+.tg-dot{width:24px;height:24px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform var(--ts)}
+.tg-card:hover .tg-dot{transform:scale(1.08)}
+.tg-card.active .tg-dot{transform:scale(1.12);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.tg-name{font-size:13px;font-weight:600;color:var(--t2);letter-spacing:-.01em;transition:color var(--tf)}
+.tg-card.active .tg-name{font-weight:700}
+.ip-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ip-bar-l{font-size:13px;font-weight:500;color:var(--t2)}.ip-bar-r{display:flex;gap:8px}
+.ip-btn{font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid var(--brd);background:var(--cs);color:var(--t2);cursor:pointer;transition:all var(--tf);font-family:inherit}.ip-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-s)}
+.ip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ip-item{position:relative;aspect-ratio:16/9;border-radius:var(--rx);overflow:hidden;cursor:pointer;background:var(--brd);transition:all var(--ts)}
+.ip-item:hover{transform:scale(1.03);box-shadow:var(--sh)}
+.ip-item img{width:100%;height:100%;object-fit:cover;display:block}
+.ip-check{position:absolute;bottom:6px;right:6px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;transition:all var(--tf);font-size:12px;color:transparent}
+.ip-item.on .ip-check{background:var(--acc);border-color:var(--acc);color:#fff}
+.ip-item.on{outline:2px solid var(--acc);outline-offset:-2px}
+.ip-empty{grid-column:1/-1;text-align:center;padding:32px 0;color:var(--t3);font-size:14px}
+.tl-list{display:flex;flex-direction:column;gap:8px}
+.tl-row{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--cs);border:1px solid var(--brd);border-radius:var(--rs);transition:all var(--tf);animation:si .3s var(--e)}
+.tl-row:hover{border-color:var(--brd-h);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tl-tag{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;flex-shrink:0;white-space:nowrap}
+.tl-tag.t1{background:rgba(0,122,255,.08);color:#007AFF}
+.tl-tag.t2{background:rgba(255,159,10,.08);color:#FF9F0A}
+.tl-fields{display:flex;gap:8px;flex:1;min-width:0}
+.tl-fields .inp{height:32px;font-size:13px;padding:0 10px}
+.tl-full{flex:2;min-width:0}
+.tl-short{flex:0 0 72px}
+.tl-csel{display:flex;gap:4px;flex-shrink:0}
+.tl-cb{width:28px;height:28px;border-radius:50%;border:2px solid var(--brd);cursor:pointer;transition:all var(--tf);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:transparent}
+.tl-cb.c1{background:rgba(0,122,255,.08)}.tl-cb.c1.on{border-color:#007AFF;background:rgba(0,122,255,.15);color:#007AFF}
+.tl-cb.c2{background:rgba(255,159,10,.08)}.tl-cb.c2.on{border-color:#FF9F0A;background:rgba(255,159,10,.15);color:#FF9F0A}
+.tl-del{width:28px;height:28px;border-radius:50%;border:none;background:transparent;color:var(--t3);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all var(--tf);flex-shrink:0}
+.tl-del:hover{background:var(--dngs);color:var(--dng)}
+@media(max-width:768px){.sidebar{position:relative;width:100%;flex-direction:row;overflow-x:auto;padding:12px;gap:4px;border-right:none;border-bottom:1px solid var(--brd)}.sb-brand{display:none}.ni{white-space:nowrap;padding:8px 16px;font-size:12px}.ni .ico{display:none}.tg-grid{grid-template-columns:repeat(2,1fr)}.ip-grid{grid-template-columns:repeat(2,1fr)}.ef{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="sidebar">
+<div class="sb-brand"><h1>⚙ 壁纸设置</h1><p>高考倒计时 · 实时控制</p></div>
+<button class="ni active" data-section="clock"><span class="ico">🕐</span>时钟</button>
+<button class="ni" data-section="big"><span class="ico">📅</span>大倒计时</button>
+<button class="ni" data-section="small"><span class="ico">📋</span>小倒计时</button>
+<button class="ni" data-section="poetry"><span class="ico">📖</span>古诗文</button>
+<button class="ni" data-section="math"><span class="ico">📐</span>数学公式</button>
+<button class="ni" data-section="bg"><span class="ico">🖼</span>背景</button>
+<button class="ni" data-section="theme"><span class="ico">🎨</span>主题</button>
+<div style="flex:1"></div>
+<div class="sts"><span class="std"></span><span id="status-text">已连接</span></div>
+</nav>
+<div class="main">
+<div class="mh"><h2 id="section-title">时钟</h2><div class="ha"><button class="btn bg2" onclick="resetSection()">重置本项</button><button class="btn bp" onclick="saveConfig()">保存配置</button></div></div>
+
+<div class="sec active" id="sec-clock"><div class="cd"><div class="ct">时钟样式 <span class="bg">实时预览</span></div>
+<div class="f"><label class="fl">字体</label><select class="sel" data-key="时钟.字体"><option value="DSEG7 Modern">DSEG7 Modern — 数码管现代</option><option value="DSEG7 Classic">DSEG7 Classic — 数码管经典</option><option value="LXGW WenKai">LXGW WenKai — 霞鹜文楷</option><option value="LXGW WenKai Mono">LXGW WenKai Mono — 文楷等宽</option><option value="Noto Sans SC">Noto Sans SC — 思源黑体</option><option value="Microsoft YaHei">Microsoft YaHei — 微软雅黑</option><option value="SimHei">SimHei — 黑体</option><option value="KaiTi">KaiTi — 楷体</option><option value="FangSong">FangSong — 仿宋</option><option value="sans-serif">sans-serif — 系统默认</option></select></div>
+<div class="f"><label class="fl">字号</label><div class="sw"><input type="range" class="sl" data-key="时钟.字号" min="40" max="240" step="4"><span class="sv" data-d="时钟.字号"></span></div></div>
+<div class="f"><label class="fl">颜色</label><div class="cf"><div class="cs2" data-key="时钟.颜色"><input type="color" data-key="时钟.颜色"></div><input type="text" class="ch" data-key="时钟.颜色" maxlength="7"></div></div>
+<div class="f"><label class="fl">发光强度</label><div class="sw"><input type="range" class="sl" data-key="时钟.发光强度" min="0" max="40" step="1"><span class="sv" data-d="时钟.发光强度"></span></div></div>
+</div></div>
+
+<div class="sec" id="sec-big"><div class="cd"><div class="ct">大倒计时</div>
+<div class="f"><div class="tw"><span class="tl">显示</span><button class="tg" data-key="大倒计时.显示"></button></div></div>
+<div class="f"><label class="fl">字体</label><select class="sel" data-key="大倒计时.字体"><option value="DSEG7 Modern">DSEG7 Modern</option><option value="DSEG7 Classic">DSEG7 Classic</option><option value="LXGW WenKai">LXGW WenKai</option><option value="LXGW WenKai Mono">LXGW WenKai Mono</option><option value="Noto Sans SC">Noto Sans SC</option><option value="Microsoft YaHei">Microsoft YaHei</option><option value="SimHei">SimHei</option><option value="KaiTi">KaiTi</option><option value="FangSong">FangSong</option><option value="sans-serif">sans-serif</option></select></div>
+<div class="f"><label class="fl">字号</label><div class="sw"><input type="range" class="sl" data-key="大倒计时.字号" min="16" max="72" step="2"><span class="sv" data-d="大倒计时.字号"></span></div></div>
+<div class="f"><label class="fl">颜色</label><div class="cf"><div class="cs2" data-key="大倒计时.颜色"><input type="color" data-key="大倒计时.颜色"></div><input type="text" class="ch" data-key="大倒计时.颜色" maxlength="7"></div></div>
+<div class="f"><label class="fl">目标名称</label><input type="text" class="inp" data-key="大倒计时.目标名称"></div>
+<div class="f"><label class="fl">目标日期</label><input type="date" class="inp" data-key="大倒计时.目标日期"></div>
+</div></div>
+
+<div class="sec" id="sec-small"><div class="cd"><div class="ct">小倒计时样式</div>
+<div class="f"><div class="tw"><span class="tl">显示</span><button class="tg" data-key="小倒计时.显示"></button></div></div>
+<div class="f"><label class="fl">字体</label><select class="sel" data-key="小倒计时.字体"><option value="DSEG7 Modern">DSEG7 Modern</option><option value="DSEG7 Classic">DSEG7 Classic</option><option value="LXGW WenKai">LXGW WenKai</option><option value="LXGW WenKai Mono">LXGW WenKai Mono</option><option value="Noto Sans SC">Noto Sans SC</option><option value="Microsoft YaHei">Microsoft YaHei</option><option value="SimHei">SimHei</option><option value="KaiTi">KaiTi</option><option value="FangSong">FangSong</option><option value="sans-serif">sans-serif</option></select></div>
+<div class="f"><label class="fl">字号</label><div class="sw"><input type="range" class="sl" data-key="小倒计时.字号" min="12" max="36" step="1"><span class="sv" data-d="小倒计时.字号"></span></div></div>
+<div class="f"><label class="fl">颜色</label><div class="cf"><div class="cs2" data-key="小倒计时.颜色"><input type="color" data-key="小倒计时.颜色"></div><input type="text" class="ch" data-key="小倒计时.颜色" maxlength="7"></div></div>
+<div class="f"><label class="fl">显示数量</label><div class="sw"><input type="range" class="sl" data-key="小倒计时.显示数量" min="1" max="10" step="1"><span class="sv" data-d="小倒计时.显示数量"></span></div></div>
+</div>
+<div class="cd"><div class="ct">考试日程 <span class="bg">可编辑</span></div>
+<div class="el" id="exam-list"></div>
+<button class="aeb" onclick="addExam()" style="margin-top:16px">+ 添加考试科目</button>
+</div>
+<div class="cd"><div class="ct">科目类型 <span class="bg">自定义</span></div>
+<div class="tl-list" id="type-list"></div>
+<button class="aeb" onclick="addType()" style="margin-top:16px">+ 添加类型</button>
+</div></div>
+
+<div class="sec" id="sec-poetry"><div class="cd"><div class="ct">古诗文卡片</div>
+<div class="f"><div class="tw"><span class="tl">显示</span><button class="tg" data-key="古诗文.显示"></button></div></div>
+<div class="f"><label class="fl">颜色</label><div class="cf"><div class="cs2" data-key="古诗文.颜色"><input type="color" data-key="古诗文.颜色"></div><input type="text" class="ch" data-key="古诗文.颜色" maxlength="7"></div></div>
+<div class="f"><label class="fl">字体</label><select class="sel" data-key="古诗文.字体"><option value="LXGW WenKai">LXGW WenKai</option><option value="LXGW WenKai Mono">LXGW WenKai Mono</option><option value="Noto Sans SC">Noto Sans SC</option><option value="Microsoft YaHei">Microsoft YaHei</option><option value="KaiTi">KaiTi</option><option value="FangSong">FangSong</option><option value="sans-serif">sans-serif</option></select></div>
+<div class="f"><label class="fl">字号</label><div class="sw"><input type="range" class="sl" data-key="古诗文.字号" min="12" max="28" step="1"><span class="sv" data-d="古诗文.字号"></span></div></div>
+<div class="f"><label class="fl">切换间隔</label><div class="sw"><input type="range" class="sl" data-key="古诗文.切换间隔分钟" min="5" max="120" step="5"><span class="sv" data-d="古诗文.切换间隔分钟"></span></div></div>
+<div class="f"><label class="fl">毛玻璃模糊度</label><div class="sw"><input type="range" class="sl" data-key="古诗文.毛玻璃模糊度" min="0" max="40" step="2"><span class="sv" data-d="古诗文.毛玻璃模糊度"></span></div></div>
+<div class="f"><label class="fl">背景透明度</label><div class="sw"><input type="range" class="sl" data-key="古诗文.背景透明度" min="0" max="80" step="5"><span class="sv" data-d="古诗文.背景透明度"></span></div></div>
+</div></div>
+
+<div class="sec" id="sec-math"><div class="cd"><div class="ct">数学公式卡片</div>
+<div class="f"><div class="tw"><span class="tl">显示</span><button class="tg" data-key="数学公式.显示"></button></div></div>
+<div class="f"><label class="fl">每次显示条数</label><div class="sw"><input type="range" class="sl" data-key="数学公式.每次显示条数" min="1" max="8" step="1"><span class="sv" data-d="数学公式.每次显示条数"></span></div></div>
+<div class="f"><label class="fl">切换间隔</label><div class="sw"><input type="range" class="sl" data-key="数学公式.切换间隔分钟" min="5" max="120" step="5"><span class="sv" data-d="数学公式.切换间隔分钟"></span></div></div>
+</div></div>
+
+<div class="sec" id="sec-bg">
+<div class="cd"><div class="ct">背景图片 <span class="bg">点选轮播</span></div>
+<div class="ip-bar"><span class="ip-bar-l" id="img-count">0 张可选</span><div class="ip-bar-r"><button class="ip-btn" onclick="loadImages()">刷新列表</button><button class="ip-btn" onclick="imgSelectAll()">全选</button><button class="ip-btn" onclick="imgSelectNone()">取消全选</button></div></div>
+<div class="ip-grid" id="img-grid"></div>
+</div>
+<div class="cd"><div class="ct">背景参数</div>
+<div class="f"><label class="fl">图片切换间隔</label><div class="sw"><input type="range" class="sl" data-key="背景.图片切换间隔秒" min="5" max="120" step="5"><span class="sv" data-d="背景.图片切换间隔秒"></span></div></div>
+<div class="f"><label class="fl">遮罩透明度</label><div class="sw"><input type="range" class="sl" data-key="背景.遮罩透明度" min="0" max="80" step="5"><span class="sv" data-d="背景.遮罩透明度"></span></div></div>
+</div></div>
+
+<div class="sec" id="sec-theme"><div class="cd"><div class="ct">选择主题 <span class="bg">一键换色</span></div>
+<div class="tg-grid" id="theme-grid"></div>
+<p style="font-size:12px;color:var(--t3);margin-top:16px">选择主题将同时更新时钟、倒计时与古诗文的颜色，也可在各分区单独微调</p>
+</div></div>
+
+</div></div>
+<div class="tc" id="tc"></div>
+
+<script>
+const SN={clock:'时钟',big:'大倒计时',small:'小倒计时',poetry:'古诗文',math:'数学公式',bg:'背景',theme:'主题'};
+let cfg={},orig={};
+
+const FONTS=['DSEG7 Modern','DSEG7 Classic','LXGW WenKai','LXGW WenKai Mono','Noto Sans SC','Microsoft YaHei','SimHei','KaiTi','FangSong','sans-serif'];
+
+const THEMES=[
+  {name:'极光',colors:['#E0E0E0','#FFD580','#A8D8EA','#FFFFFF']},
+  {name:'落日',colors:['#FFD4A0','#FF6B6B','#FFA07A','#FFF5E6']},
+  {name:'深海',colors:['#88D8B0','#00B4D8','#48CAE4','#CAF0F8']},
+  {name:'薄荷',colors:['#B5EAD7','#4ECDC4','#95E1D3','#E8F5E9']},
+  {name:'樱花',colors:['#FFD1DC','#FF85A1','#FFB3C6','#FFF0F3']},
+  {name:'暗夜',colors:['#B0B0B0','#808080','#989898','#D0D0D0']},
+  {name:'烈焰',colors:['#FF8A65','#EF5350','#FF7043','#FFCCBC']},
+  {name:'星河',colors:['#CE93D8','#AB47BC','#BA68C8','#F3E5F5']},
+  {name:'竹林',colors:['#C5E1A5','#8BC34A','#AED581','#F1F8E9']}
+];
+
+let imgList=[];
+
+async function loadImages(){try{const r=await fetch('/api/images');if(r.ok)imgList=await r.json()}catch(e){}renderImages()}
+function renderImages(){const grid=document.getElementById('img-grid'),sel=cfg['背景']['选中图片']||[];const countEl=document.getElementById('img-count');countEl.textContent=imgList.length+' 张可选';if(imgList.length===0){grid.innerHTML='<div class="ip-empty">暂无图片，请将图片放入 images 文件夹</div>';return}grid.innerHTML=imgList.map(f=>{const on=sel.includes(f);return `<div class="ip-item${on?' on':''}" onclick="toggleImg('${f}')"><img src="images/${f}" loading="lazy" alt="${f}"><span class="ip-check">✓</span></div>`}).join('')}
+function toggleImg(f){const sel=cfg['背景']['选中图片']||(cfg['背景']['选中图片']=[]);const i=sel.indexOf(f);if(i>=0)sel.splice(i,1);else sel.push(f);renderImages()}
+function imgSelectAll(){cfg['背景']['选中图片']=[...imgList];renderImages()}
+function imgSelectNone(){cfg['背景']['选中图片']=[];renderImages()}
+
+function getET(){return(cfg['小倒计时']['类型列表']||[]).map(t=>({l:t['全称'],s:t['缩略'],c:t['色标']}))}
+function renderTypes(){const list=document.getElementById('type-list'),ts=cfg['小倒计时']['类型列表']||[];if(ts.length===0){list.innerHTML='<p style="font-size:13px;color:var(--t3);text-align:center;padding:16px 0">暂无类型，点击下方添加</p>';return}list.innerHTML=ts.map((t,i)=>`<div class="tl-row"><span class="tl-tag ${t['色标']}">${t['缩略']}</span><div class="tl-fields"><input type="text" class="inp tl-full" value="${t['全称']}" placeholder="全称" onchange="ut(${i},'全称',this.value)"><input type="text" class="inp tl-short" value="${t['缩略']}" placeholder="缩略" onchange="ut(${i},'缩略',this.value)"></div><div class="tl-csel"><span class="tl-cb c1${t['色标']==='t1'?' on':''}" onclick="ut(${i},'色标','t1')">A</span><span class="tl-cb c2${t['色标']==='t2'?' on':''}" onclick="ut(${i},'色标','t2')">B</span></div><button class="tl-del" onclick="dt(${i})">✕</button></div>`).join('')}
+function ut(i,k,v){const old=cfg['小倒计时']['类型列表'][i][k];cfg['小倒计时']['类型列表'][i][k]=v;if(k==='全称'){cfg['小倒计时']['日程'].forEach(e=>{if(e['类型']===old)e['类型']=v})}renderTypes();renderExams()}
+function dt(i){const name=cfg['小倒计时']['类型列表'][i]['全称'];cfg['小倒计时']['类型列表'].splice(i,1);cfg['小倒计时']['日程'].forEach(e=>{if(e['类型']===name)e['类型']=''});renderTypes();renderExams()}
+function addType(){const ts=cfg['小倒计时']['类型列表']||(cfg['小倒计时']['类型列表']=[]);ts.push({'全称':'新类型','缩略':'自定义','色标':'t1'});renderTypes();renderExams()}
+
+async function init(){try{const r=await fetch('/api/config');cfg=await r.json();delete cfg['// 说明'];delete cfg['可用字体'];orig=JSON.parse(JSON.stringify(cfg));populateUI();await loadImages();document.getElementById('status-text').textContent='已连接'}catch(e){document.getElementById('status-text').textContent='连接失败';toast('无法连接服务器，请先运行 settings-server.js','err')}}
+
+document.querySelectorAll('.ni').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.ni').forEach(x=>x.classList.remove('active'));b.classList.add('active');const s=b.dataset.section;document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));document.getElementById('sec-'+s).classList.add('active');document.getElementById('section-title').textContent=SN[s]})});
+
+function gv(k){const p=k.split('.');let o=cfg;for(const x of p){if(o==null)return undefined;o=o[x]}return o}
+function sv(k,v){const p=k.split('.');let o=cfg;for(let i=0;i<p.length-1;i++){if(!o[p[i]])o[p[i]]={};o=o[p[i]]}o[p[p.length-1]]=v}
+
+function populateUI(){
+  document.querySelectorAll('.tg').forEach(b=>{const v=gv(b.dataset.key);b.classList.toggle('on',!!v);b.onclick=()=>{b.classList.toggle('on');sv(b.dataset.key,b.classList.contains('on'))}});
+  document.querySelectorAll('.sel[data-key]').forEach(s=>{s.value=gv(s.dataset.key)||s.options[0].value;s.onchange=()=>sv(s.dataset.key,s.value)});
+  document.querySelectorAll('.inp[data-key]').forEach(i=>{i.value=gv(i.dataset.key)||'';i.oninput=()=>sv(i.dataset.key,i.value)});
+  document.querySelectorAll('.sl[data-key]').forEach(s=>{const v=gv(s.dataset.key);if(v!=null)s.value=v;usd(s);s.oninput=()=>{sv(s.dataset.key,+s.value);usd(s)}});
+  document.querySelectorAll('.cs2').forEach(w=>{const k=w.dataset.key,ci=w.querySelector('input[type="color"]'),hi=document.querySelector(`.ch[data-key="${k}"]`);const v=gv(k)||'#FFFFFF';w.style.background=v;ci.value=v;if(hi)hi.value=v;ci.oninput=()=>{w.style.background=ci.value;if(hi)hi.value=ci.value;sv(k,ci.value)};if(hi)hi.oninput=()=>{if(/^#[0-9A-Fa-f]{6}$/.test(hi.value)){ci.value=hi.value;w.style.background=hi.value;sv(k,hi.value)}}});
+  renderExams();renderThemes();renderTypes();
+}
+
+function usd(s){const d=document.querySelector(`.sv[data-d="${s.dataset.key}"]`);if(!d)return;const v=+s.value,k=s.dataset.key;if(k.includes('字号'))d.textContent=v+'px';else if(k.includes('间隔分钟'))d.textContent=v+' 分钟';else if(k.includes('间隔秒'))d.textContent=v+' 秒';else if(k.includes('透明度'))d.textContent=v+'%';else if(k.includes('模糊度'))d.textContent=v+'px';else if(k.includes('条数'))d.textContent=v+' 条';else if(k.includes('数量'))d.textContent=v;else d.textContent=v}
+
+function renderExams(){const l=document.getElementById('exam-list'),ex=cfg['小倒计时']['日程']||[],ET=getET();let h='';ex.forEach((e,i)=>{const ti=ET.find(t=>t.l===e['类型'])||{s:'未分类',c:''};h+=`<div class="ec" data-i="${i}"><div class="eh" onclick="te(this)"><div><span class="et">${e['科目']}</span> <span class="etb ${ti.c}">${ti.s}</span></div><span class="ecv">▼</span></div><div class="eb"><div class="ef"><div class="f"><label class="fl">科目</label><input type="text" class="inp" value="${e['科目']}" onchange="ue(${i},'科目',this.value)"></div><div class="f"><label class="fl">类型</label><select class="sel" onchange="ue(${i},'类型',this.value)">${ET.map(t=>`<option value="${t.l}"${t.l===e['类型']?' selected':''}>${t.s}</option>`).join('')}</select></div><div class="f"><label class="fl">日期</label><input type="date" class="inp" value="${e['日期']}" onchange="ue(${i},'日期',this.value)"></div><div class="f"><label class="fl">开始</label><input type="time" class="inp" value="${e['开始']}" onchange="ue(${i},'开始',this.value)"></div><div class="f"><label class="fl">结束</label><input type="time" class="inp" value="${e['结束']}" onchange="ue(${i},'结束',this.value)"></div><div style="display:flex;align-items:flex-end;justify-content:flex-end"><button class="btn bd" onclick="re(${i})">删除</button></div></div></div></div>`});l.innerHTML=h}
+function te(h){h.parentElement.classList.toggle('expanded')}
+function ue(i,k,v){cfg['小倒计时']['日程'][i][k]=v;if(k==='科目'||k==='类型')renderExams()}
+function re(i){cfg['小倒计时']['日程'].splice(i,1);renderExams()}
+function addExam(){const ex=cfg['小倒计时']['日程'],last=ex[ex.length-1],ET=getET();ex.push({'日期':last?last['日期']:'2026-06-07','科目':'新科目','开始':'09:00','结束':'11:00','类型':ET.length?ET[0].l:''});renderExams();const cs=document.querySelectorAll('.ec');const lc=cs[cs.length-1];if(lc)lc.classList.add('expanded')}
+
+function renderThemes(){const grid=document.getElementById('theme-grid'),cur=cfg['当前主题']||'极光';grid.innerHTML=THEMES.map(t=>{const on=t.name===cur;return `<div class="tg-card${on?' active':''}" style="${on?'border-color:'+t.colors[0]+';background:'+t.colors[0]+'14':''}" onclick="selectTheme('${t.name}')"><div class="tg-dots">${t.colors.slice(0,3).map(c=>'<span class="tg-dot" style="background:'+c+'"></span>').join('')}</div><span class="tg-name"${on?' style="color:'+t.colors[0]+'"':''}>${t.name}</span></div>`}).join('')}
+function selectTheme(name){const t=THEMES.find(t=>t.name===name);if(!t)return;cfg['当前主题']=name;sv('时钟.颜色',t.colors[0]);sv('大倒计时.颜色',t.colors[1]);sv('小倒计时.颜色',t.colors[2]);sv('古诗文.颜色',t.colors[3]);populateUI()}
+
+function resetSection(){const active=document.querySelector('.sec.active');if(!active)return;const id=active.id.replace('sec-','');if(id==='theme'){cfg['当前主题']=orig['当前主题']||'极光';['时钟.颜色','大倒计时.颜色','小倒计时.颜色','古诗文.颜色'].forEach(k=>{const p=k.split('.');if(orig[p[0]])cfg[p[0]][p[1]]=orig[p[0]][p[1]]});populateUI();toast('已重置为上次保存的值','ok');return}const map={clock:'时钟',big:'大倒计时',small:'小倒计时',poetry:'古诗文',math:'数学公式',bg:'背景'};const sk=map[id];if(sk&&orig[sk]){cfg[sk]=JSON.parse(JSON.stringify(orig[sk]));populateUI();toast('已重置为上次保存的值','ok')}}
+
+async function saveConfig(){try{const body=JSON.stringify(cfg,null,2);const r=await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body});const d=await r.json();if(d.ok){orig=JSON.parse(JSON.stringify(cfg));toast('✓ 配置已保存，壁纸将在3秒内刷新','ok')}else{toast('保存失败：'+d.error,'err')}}catch(e){toast('保存失败：'+e.message,'err')}}
+
+function toast(msg,type){const c=document.getElementById('tc');const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;c.appendChild(t);setTimeout(()=>t.remove(),3000)}
+
+init();
+</script>
+</body>
+</html>
