@@ -77,6 +77,11 @@ Wallpaper Engine web 壁纸，实时显示时钟、考试倒计时、古诗文�
 | FangSong | 仿宋 |
 | sans-serif | 系统默认 |
 
+## AI agent
+
+本项目借助了**glm5.1**模型，前后使用了**openclaw**和**opencode**作为代理工具。  
+本项目中放置了**AGENTS.md**，帮助AI agent更好理解本项目结构和实现方式。  
+如果需要进行创造性的开发，可将其删除。
 
 
 # 许可证
